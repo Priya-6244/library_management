@@ -1,0 +1,9 @@
+{
+  "info": { "name": "Library API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    { "name": "Borrow", "request": { "method": "POST", "url": "http://localhost:3000/transactions/borrow" }},
+    { "name": "Return", "request": { "method": "POST", "url": "http://localhost:3000/transactions/1/return" }},
+    { "name": "Overdue", "request": { "method": "GET", "url": "http://localhost:3000/transactions/overdue" }},
+    { "name": "Pay Fine", "request": { "method": "POST", "url": "http://localhost:3000/fines/1/pay" }}
+  ]
+}

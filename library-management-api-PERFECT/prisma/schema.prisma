@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookStatus { available borrowed reserved maintenance }
+enum MemberStatus { active suspended }
+enum TransactionStatus { active returned overdue }
+
+model Book {
+  id Int @id @default(autoincrement())
+  isbn String @unique
+  title String
+  author String
+  category String
+  status BookStatus
+  total_copies Int
+  available_copies Int
+  transactions Transaction[]
+}
+
+model Member {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  membership_number String @unique
+  status MemberStatus
+  transactions Transaction[]
+  fines Fine[]
+}
+
+model Transaction {
+  id Int @id @default(autoincrement())
+  bookId Int
+  memberId Int
+  borrowed_at DateTime
+  due_date DateTime
+  returned_at DateTime?
+  status TransactionStatus
+  book Book @relation(fields: [bookId], references: [id])
+  member Member @relation(fields: [memberId], references: [id])
+  fine Fine?
+}
+
+model Fine {
+  id Int @id @default(autoincrement())
+  memberId Int
+  transactionId Int
+  amount Float
+  paid_at DateTime?
+  member Member @relation(fields: [memberId], references: [id])
+  transaction Transaction @relation(fields: [transactionId], references: [id])
+}
